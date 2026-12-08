@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samo Tattoo | Ornamental y neoblackwork en Bolivia</title>
+<meta name="description" content="Catálogo de tatuajes ornamentales y neoblackwork. Cotiza directo por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#12100e;--bone:#e7dcc6;--ash:#9a9181;--ochre:#b58d4a;--line:rgba(231,220,198,.18)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--ink);color:var(--bone);font:400 17px/1.6 Karla,system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ochre);outline-offset:3px}
+
+/* Fondo de video: todo en código */
+.bg{position:fixed;inset:0;z-index:-3;background:var(--ink) radial-gradient(circle at 30% 20%,#2a241d,var(--ink) 70%);overflow:hidden}
+.bg iframe{position:absolute;top:50%;left:50%;width:max(100vw,177.78vh);height:max(56.25vw,100vh);transform:translate(-50%,-50%) scale(1.25);border:0;pointer-events:none;opacity:0;transition:opacity .7s;filter:grayscale(1) contrast(1.25) brightness(.55) sepia(.3)}
+.bg.on:not(.cut) iframe{opacity:1}
+.shade{position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 40%,rgba(18,16,14,.2),rgba(18,16,14,.9) 88%),linear-gradient(rgba(18,16,14,.35),rgba(18,16,14,.35))}
+.grain{position:fixed;inset:-50%;z-index:-1;opacity:.13;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");animation:g .9s steps(4) infinite}
+@keyframes g{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+
+nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:1.4rem;padding:.8rem clamp(1rem,4vw,3rem);background:rgba(18,16,14,.82);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .brand{font:italic 1.4rem 'IM Fell English',serif;text-decoration:none;margin-right:auto}
+nav a:not(.brand):not(.btn){color:var(--ash);text-decoration:none;font-size:.95rem}
+nav a:not(.brand):not(.btn):hover{color:var(--bone)}
+.btn{display:inline-block;padding:.75rem 1.4rem;border:1px solid var(--ochre);color:var(--bone);text-decoration:none;font-weight:700;background:rgba(181,141,74,.12);transition:background .2s,color .2s}
+.btn:hover{background:var(--ochre);color:var(--ink)}
+nav .btn{padding:.45rem 1rem;font-size:.9rem}
+
+.hero{min-height:calc(100vh - 64px);display:flex;flex-direction:column;justify-content:flex-end;padding:0 clamp(1rem,4vw,3rem) clamp(2.5rem,9vh,6rem);max-width:1200px}
+.hero h1{font:italic 400 clamp(3.6rem,13vw,10rem)/.9 'IM Fell English',serif;letter-spacing:-.02em;text-shadow:0 2px 30px #000}
+.hero p{margin:1.4rem 0 2rem;max-width:30ch;font-size:1.2rem;color:var(--bone)}
+
+main{background:linear-gradient(transparent,rgba(18,16,14,.88) 140px)}
+section{padding:clamp(3rem,8vw,6rem) clamp(1rem,4vw,3rem) 0;max-width:1300px;margin:auto}
+section h2{font:italic 400 clamp(2.2rem,5vw,3.6rem)/1 'IM Fell English',serif}
+section .sub{color:var(--ash);margin:.4rem 0 1.6rem;padding-bottom:1rem;border-bottom:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+figure{cursor:zoom-in}
+figure img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;filter:grayscale(.45) contrast(1.05);border:1px solid var(--line);transition:filter .3s}
+figure:hover img{filter:none}
+figcaption{font:italic 1rem 'IM Fell English',serif;color:var(--ash);padding:.35rem 0 .6rem}
+
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;margin-top:1.5rem}
+.info h3{font:italic 400 1.4rem 'IM Fell English',serif;margin-bottom:.3rem}
+.info p{color:var(--ash)}
+footer{margin-top:6rem;padding:2rem clamp(1rem,4vw,3rem) 6rem;border-top:1px solid var(--line);color:var(--ash);text-align:center;font-size:.9rem;background:rgba(18,16,14,.9)}
+.fab{position:fixed;right:1rem;bottom:1rem;z-index:6;padding:.9rem 1.3rem;background:var(--bone);color:var(--ink);border-color:var(--bone);box-shadow:0 6px 24px #000a}
+.fab:hover{background:var(--ochre);border-color:var(--ochre)}
+dialog{background:transparent;border:0;max-width:92vw;max-height:92vh;color:var(--bone);text-align:center;margin:auto}
+dialog::backdrop{background:rgba(10,9,8,.92)}
+dialog img{max-width:92vw;max-height:80vh;border:1px solid var(--line)}
+dialog p{font:italic 1.2rem 'IM Fell English',serif;margin-top:.6rem}
+@media(max-width:640px){nav a:not(.brand):not(.btn){display:none}.grid{grid-template-columns:repeat(2,1fr);gap:8px}}
+@media(prefers-reduced-motion:reduce){.grain{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bg" id="bg"><div id="yt"></div></div>
+<div class="shade"></div><div class="grain"></div>
+
+<nav>
+  <a class="brand" href="#inicio">Samo Tattoo</a>
+  <a href="#brazos">Brazos</a><a href="#manos">Manos</a><a href="#torso">Torso</a><a href="#piernas">Piernas</a><a href="#disenos">Diseños</a><a href="#info">Info</a>
+  <a class="btn wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+</nav>
+
+<header class="hero" id="inicio">
+  <h1>Samo<br>Tattoo</h1>
+  <p>Ornamental y neoblackwork, hecho a mano desde Bolivia.</p>
+  <div><a class="btn wa" href="#" target="_blank" rel="noopener">Cotizar mi tatuaje por WhatsApp</a></div>
+</header>
+
+<main>
+  <div id="catalogo"></div>
+  <section id="info">
+    <h2>Información</h2>
+    <p class="sub">Todo se coordina directo, sin intermediarios.</p>
+    <div class="info">
+      <div><h3>Estilo</h3><p>Ornamental y neoblackwork: negro profundo, líneas finas y diseños a medida.</p></div>
+      <div><h3>Cómo reservar</h3><p>Escríbeme por WhatsApp con la zona del cuerpo, el tamaño y una idea o referencia.</p></div>
+      <div><h3>Más trabajos</h3><p><a href="https://www.instagram.com/samo_tattoo1/" target="_blank" rel="noopener">@samo_tattoo1 en Instagram</a></p></div>
+    </div>
+  </section>
+</main>
+
+<footer>Samo Tattoo, Bolivia. Todos los diseños son trabajos reales del estudio.</footer>
+<a class="btn fab wa" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+
+<dialog id="lb"><img alt=""><p></p></dialog>
+
+<script>
+/* ====== AJUSTES FÁCILES ====== */
+const WHATSAPP = '59176855614';
+const VIDEO = { id: 'Fvnk6FDa7xg', start: 10, end: 40, rate: 0.75 }; // segundo de inicio y fin del bucle, velocidad (0.25, 0.5, 0.75, 1)
+const SECTIONS = [
+  { id:'brazos',  title:'Brazos',  sub:'Antebrazo, brazo y hombro.' },
+  { id:'manos',   title:'Manos',   sub:'Negro sólido sobre la piel.' },
+  { id:'torso',   title:'Torso',   sub:'Pecho, costillas y abdomen.' },
+  { id:'piernas', title:'Piernas', sub:'Muslo, pierna y pie.' },
+  { id:'disenos', title:'Diseños', sub:'Bocetos y flash.' }
+];
+// img: nombre del archivo en /img, s: sección, t: título corto
+const WORKS = [
+  ['a01','brazos','Rostro oscuro'],['a05','brazos','Rostro neotradicional'],['a06','brazos','Pin-up'],['a10','brazos','Búho'],
+  ['b01','brazos','Con todas tus imperfecciones'],['b02','brazos','Dotwork'],['b03','brazos','Flor negra'],['b05','brazos','Dragón rojo'],
+  ['b06','brazos','Corazón'],['b07','brazos','Ornamental'],['b13','brazos','Fuego y ojo'],
+  ['b04','manos','Tribal'],['b08','manos','Círculo'],
+  ['a03','torso','Blackwork ornamental'],['a07','torso','Escorpión negro'],['b12','torso','Morir'],['b14','torso','Revólver'],['b15','torso','Máscara oni'],
+  ['a02','piernas','Leopardo y rosa'],['a04','piernas','El cuervo'],['a09','piernas','Die young'],['b10','piernas','Anubis'],['b11','piernas','Gatito'],
+  ['a08','disenos','Serpiente'],['b09','disenos','Cangrejo']
+];
+
+/* ====== WhatsApp ====== */
+const msg = encodeURIComponent('Hola, vi tu catálogo y quiero cotizar un tatuaje.');
+document.querySelectorAll('.wa').forEach(a => a.href = `https://wa.me/${WHATSAPP}?text=${msg}`);
+
+/* ====== Catálogo ====== */
+document.getElementById('catalogo').innerHTML = SECTIONS.map(s => `
+  <section id="${s.id}"><h2>${s.title}</h2><p class="sub">${s.sub}</p>
+  <div class="grid">${WORKS.filter(w => w[1] === s.id).map(w =>
+    `<figure><img src="img/${w[0]}.jpg" alt="Tatuaje: ${w[2]}" loading="lazy"><figcaption>${w[2]}</figcaption></figure>`).join('')}
+  </div></section>`).join('');
+
+const lb = document.getElementById('lb');
+document.getElementById('catalogo').addEventListener('click', e => {
+  const f = e.target.closest('figure'); if (!f) return;
+  lb.querySelector('img').src = f.querySelector('img').src;
+  lb.querySelector('p').textContent = f.querySelector('figcaption').textContent;
+  lb.showModal();
+});
+lb.addEventListener('click', () => lb.close());
+
+/* ====== Video de fondo en bucle (tramo editado) ====== */
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s);
+  const bg = document.getElementById('bg'); let p;
+  window.onYouTubeIframeAPIReady = () => {
+    p = new YT.Player('yt', {
+      videoId: VIDEO.id,
+      playerVars: { autoplay:1, controls:0, mute:1, rel:0, modestbranding:1, playsinline:1, disablekb:1, fs:0, iv_load_policy:3, start:VIDEO.start },
+      events: {
+        onReady: e => { e.target.mute(); e.target.seekTo(VIDEO.start, true); e.target.playVideo(); try { e.target.setPlaybackRate(VIDEO.rate); } catch(_){} },
+        onStateChange: e => {
+          if (e.data === YT.PlayerState.PLAYING) bg.classList.add('on');
+          if (e.data === YT.PlayerState.ENDED || e.data === YT.PlayerState.PAUSED) { p.seekTo(VIDEO.start, true); p.playVideo(); }
+        }
+      }
+    });
+    setInterval(() => {
+      if (!p || !p.getCurrentTime) return;
+      const t = p.getCurrentTime();
+      if (t >= VIDEO.end - 0.6) bg.classList.add('cut');          // desvanece antes del corte
+      if (t >= VIDEO.end) { p.seekTo(VIDEO.start, true); setTimeout(() => bg.classList.remove('cut'), 500); }
+    }, 200);
+  };
+}
+</script>
+</body>
+</html>
